@@ -1,0 +1,7 @@
+captures/
+photos-brutes/
+.DS_Store
+.vercel
+.env*
+version-1/
+version-2/
