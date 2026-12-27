@@ -434,3 +434,112 @@ body.m .hero h1{font-size:clamp(38px,5.6vw,72px);max-width:13em;margin-inline:au
 .f-tete .sur{margin-bottom:6px}
 /* Sans vidéo : le bouton lecture descend sous son visage. */
 .vsl-in.vide .lire{inset:auto 0 15% 0}
+
+/* ============================================================
+   FINITIONS (27/12) : fond quadrillé, surtitres en pastille,
+   scène autour de la vidéo, méthode en trois cartes, section nuit.
+   Toujours crème, marine, doré.
+   ============================================================ */
+:root{--ligne:rgba(20,24,43,.05);--ombre:0 1px 0 rgba(20,24,43,.04),0 2px 4px rgba(20,24,43,.04),0 26px 48px -30px rgba(20,24,43,.34);--filet:rgba(20,24,43,.12)}
+body{background:linear-gradient(var(--ligne) 1px,transparent 1px) 50% 0/56px 56px,linear-gradient(90deg,var(--ligne) 1px,transparent 1px) 50% 0/56px 56px,var(--papier)}
+.bande{background:linear-gradient(var(--ligne) 1px,transparent 1px) 50% 0/56px 56px,linear-gradient(90deg,var(--ligne) 1px,transparent 1px) 50% 0/56px 56px,var(--sable);border-block:1px solid var(--filet)}
+
+/* Surtitre : une pastille, comme sur nos autres pages */
+.sur{display:inline-flex;align-items:center;gap:9px;width:max-content;max-width:100%;margin-bottom:22px;padding:9px 15px 9px 12px;border-radius:99px;background:var(--blanc);box-shadow:inset 0 0 0 1px var(--filet),0 6px 14px -10px rgba(20,24,43,.3);font:600 11.5px/1 var(--c);letter-spacing:.16em;color:var(--encre)}
+.sur::before{content:'';flex:none;width:7px;height:7px;border-radius:50%;background:var(--or-f);box-shadow:0 0 0 3px rgba(233,188,90,.3)}
+.f-tete .sur{padding:0;background:none;box-shadow:none;color:var(--brun)}.f-tete .sur::before{display:none}
+
+/* Mot surligné : le même pavé doré que le grand titre */
+h2 .i,.f-titre .i{background:var(--or);padding:.0em .14em .04em;border-radius:.16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* Héros */
+.hero{background:none;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(46% 38% at 50% 0%,rgba(233,188,90,.3),transparent 72%),
+    linear-gradient(rgba(20,24,43,.07) 1px,transparent 1px) 50% 0/56px 56px,linear-gradient(90deg,rgba(20,24,43,.07) 1px,transparent 1px) 50% 0/56px 56px;
+  -webkit-mask-image:radial-gradient(70% 62% at 50% 22%,#000 30%,transparent 100%);mask-image:radial-gradient(70% 62% at 50% 22%,#000 30%,transparent 100%)}
+.hero>.w{position:relative}
+.pastille{box-shadow:inset 0 0 0 1px var(--filet),0 8px 18px -12px rgba(20,24,43,.35)}
+.scene{position:relative;width:min(960px,100%);margin:38px auto 0}
+.scene .vsl{margin-top:0;width:min(350px,100%);box-shadow:0 0 0 1px rgba(20,24,43,.12),0 0 0 9px rgba(255,255,255,.7),0 0 0 10px rgba(20,24,43,.08),0 50px 80px -40px rgba(20,24,43,.65)}
+.flot{display:none}
+@media (min-width:1000px){
+  .flot{display:block;position:absolute;z-index:2;text-align:left;border-radius:16px;background:var(--blanc);color:var(--encre);border:1px solid var(--filet);box-shadow:0 2px 4px rgba(20,24,43,.05),0 28px 44px -26px rgba(20,24,43,.5)}
+  .flot-b{display:flex;align-items:center;gap:5px;padding:9px 11px;border-radius:15px 15px 0 0;background:var(--sable);font-size:11px;color:var(--gris)}
+  .flot-b i{width:7px;height:7px;border-radius:50%;background:#D6D1C2}
+  .flot-b span{margin-left:7px;flex:1;padding:5px 10px;border-radius:99px;background:#fff}
+  .flot-c{padding:15px 18px 16px}
+  .flot-c small{display:block;font:600 10.5px/1 var(--c);letter-spacing:.14em;text-transform:uppercase;color:var(--brun)}
+  .flot-c strong{display:block;margin-top:8px;font:700 22px/1.05 var(--t);letter-spacing:-.04em}
+  .flot-c em{display:flex;align-items:center;gap:8px;margin-top:10px;font-style:normal;font-size:13px;color:var(--gris)}
+  .flot-c em i{width:7px;height:7px;border-radius:50%;background:var(--vert);box-shadow:0 0 0 3px rgba(30,138,91,.2)}
+  .flot.puce{display:flex;align-items:center;gap:10px;padding:9px 16px 9px 9px;border-radius:99px;font:600 14.5px/1 var(--t);letter-spacing:-.015em;white-space:nowrap}
+  .flot.puce i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--or);color:var(--encre)}
+  .f1{left:1%;top:13%;width:236px;transform:rotate(-4deg)}
+  .f2{left:7%;bottom:19%;transform:rotate(3deg)}
+  .f3{right:4%;top:17%;transform:rotate(4deg)}
+  .f4{right:1%;bottom:15%;width:226px;transform:rotate(-3deg)}
+}
+
+/* Défilé : des pastilles */
+.defile{padding:22px 0 30px;border-bottom:0}
+.defile-piste span{gap:10px;margin-right:12px;padding:12px 18px 12px 14px;border-radius:99px;background:var(--blanc);box-shadow:inset 0 0 0 1px var(--filet);font-size:15.5px}
+.defile-piste span::after{display:none}
+.defile-piste span::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--or-f)}
+
+/* Méthode : trois cartes, barre dorée de ses diapos en tête */
+.pas3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:52px;text-align:left}
+.pas{display:flex;flex-direction:column;padding:14px 14px 14px}
+.pas .jauge{width:auto!important;height:58px}
+.pas .fort{margin:22px 12px 24px;color:var(--encre);font-weight:500;font-size:17.5px;line-height:1.45;letter-spacing:-.015em}
+.pan{margin-top:auto;border-radius:14px;background:var(--papier);border:1px solid var(--filet)}
+.pan-t{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--filet);font:600 10.5px/1 var(--c);letter-spacing:.16em;text-transform:uppercase;color:var(--brun)}
+.pan-t i{width:18px;height:4px;border-radius:9px;background:radial-gradient(circle,var(--doux) 1.5px,transparent 2px) 0 0/7px 4px}
+.pan-l{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid var(--filet);color:var(--encre);font-size:15.5px;font-weight:600;letter-spacing:-.012em;line-height:1.25}
+.pan-l small{display:block;margin-top:3px;font-size:13.5px;font-weight:400;letter-spacing:0;color:var(--gris)}
+.pan-l b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--encre);color:var(--or)}
+.pan-f{display:flex;align-items:center;gap:9px;padding:13px 16px;font-size:14px;font-weight:600;color:var(--vert)}
+.pan-f i{width:7px;height:7px;border-radius:50%;background:var(--vert);box-shadow:0 0 0 3px rgba(30,138,91,.2)}
+
+/* Section nuit : ce que tu crées */
+.nuit{position:relative;background:var(--encre);color:rgba(255,255,255,.72)}
+.nuit::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(50% 40% at 50% 0%,rgba(233,188,90,.2),transparent 72%),
+    linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px) 50% 0/56px 56px,linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px) 50% 0/56px 56px;
+  -webkit-mask-image:linear-gradient(#000,rgba(0,0,0,.35));mask-image:linear-gradient(#000,rgba(0,0,0,.35))}
+.nuit>.w{position:relative}
+.nuit h2{color:#fff}.nuit h2 .i{color:var(--encre)}
+.nuit .sur{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#fff}
+.nuit .chapo{color:rgba(255,255,255,.72)}
+.nuit .carte{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.12);box-shadow:none}
+.nuit .o3-vue{background:radial-gradient(80% 60% at 50% 0%,rgba(233,188,90,.3),transparent 70%),#232945;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.nuit .o3 .num{color:var(--or)}
+.nuit .o3 h3{color:#fff}.nuit .o3 p{color:rgba(255,255,255,.68)}
+.nuit .note{color:rgba(255,255,255,.45)}
+.nuit .btn{background:var(--or);color:var(--encre);box-shadow:0 18px 32px -18px rgba(0,0,0,.7)}
+.nuit .btn i{background:var(--encre);color:var(--or)}
+
+/* Cartes un peu plus nettes */
+.liste li{box-shadow:0 1px 0 rgba(20,24,43,.03),0 14px 26px -22px rgba(20,24,43,.35)}
+.liste .oui{box-shadow:0 18px 30px -20px rgba(220,171,63,.9)}
+.partie .num,.o3 .num{display:inline-block}
+.etape .num{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:16px;background:var(--or);color:var(--encre);font-size:24px;letter-spacing:-.04em}
+.finale{position:relative;overflow:hidden}
+.finale::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 50% 0/56px 56px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 50% 0/56px 56px;-webkit-mask-image:radial-gradient(70% 80% at 50% 0%,#000,transparent);mask-image:radial-gradient(70% 80% at 50% 0%,#000,transparent)}
+.finale>*{position:relative}
+.finale .sur{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#fff}
+.finale h2 .i{background:none;padding:0;border-radius:0}
+.offre-d{position:relative;overflow:hidden}
+
+@media (max-width:980px){.pas3{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .sur{margin-bottom:16px;font-size:10.5px;padding:8px 13px 8px 11px}
+  .scene{margin-top:26px}
+  .scene .vsl{width:min(270px,78%)}
+  .defile{padding:14px 0 22px}.defile-piste span{font-size:14.5px;padding:10px 15px 10px 12px}
+  .pas3{margin-top:30px;gap:12px}
+  .pas{padding:12px}
+  .pas .jauge{height:52px}
+  .pas .fort{margin:18px 8px 18px;font-size:16.5px}
+  .etape .num{width:50px;height:50px;font-size:21px;border-radius:14px}
+}
