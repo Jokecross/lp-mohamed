@@ -153,7 +153,7 @@ function enregistrerLead(lead){
     if (VIDEO.affiche){ vslIn.style.background = '#000 url("' + VIDEO.affiche + '") center/cover no-repeat'; }
   } else {
     vslIn.classList.add('vide');
-    lire.disabled = true; lire.setAttribute('aria-label', 'Vidéo bientôt disponible');
+    lire.disabled = true; lire.setAttribute('aria-label', T('Vidéo bientôt disponible'));
   }
   lire.addEventListener('click', function(){
     if (!aVideo) return;
@@ -161,7 +161,7 @@ function enregistrerLead(lead){
     if (VIDEO.youtube){
       el = document.createElement('iframe');
       el.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(VIDEO.youtube) + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
-      el.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; el.title = 'Vidéo de présentation';
+      el.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; el.title = T('Vidéo de présentation');
     } else if (VIDEO.vimeo){
       el = document.createElement('iframe');
       el.src = 'https://player.vimeo.com/video/' + encodeURIComponent(VIDEO.vimeo) + '?autoplay=1&dnt=1&title=0&byline=0&portrait=0';
@@ -267,27 +267,32 @@ function enregistrerLead(lead){
   var apercu = $('#telApercu'), erreur = $('#erreur'), bouton = $('#envoyer');
   var libelleBouton = bouton.innerHTML, envoiEnCours = false;
 
+  // Les pays s'affichent dans la langue de la page ; la valeur envoyée au CRM reste en français.
+  var nomsLangue = null;
+  try { if (LANG !== 'fr' && window.Intl && Intl.DisplayNames) nomsLangue = new Intl.DisplayNames([LANG], { type: 'region' }); } catch(e){}
+  function nomPays(p){ var n = null; try { n = nomsLangue && nomsLangue.of(p[0]); } catch(e){} return n || p[1]; }
+
   // Indicatifs : France par défaut.
   PAYS.forEach(function(p){
     var o = document.createElement('option');
-    o.value = p[2]; o.textContent = p[0] + ' +' + p[2]; o.setAttribute('data-pays', p[1]);
+    o.value = p[2]; o.textContent = p[0] + ' +' + p[2]; o.setAttribute('data-pays', p[1]); o.setAttribute('data-aff', nomPays(p));
     sel.appendChild(o);
   });
   sel.value = '33';
 
   // Pays : France en tête, puis l'ordre alphabétique, puis « Autre pays ».
-  var noms = PAYS.map(function(p){ return p[1]; })
-    .filter(function(n, i, t){ return n !== 'France' && t.indexOf(n) === i; })
-    .sort(function(a, b){ return a.localeCompare(b, 'fr'); });
-  ['France'].concat(noms, ['Autre pays']).forEach(function(n){
-    var o = document.createElement('option'); o.value = n; o.textContent = n; pays.appendChild(o);
+  var vus = {}, liste = PAYS.filter(function(p){ if (p[1] === 'France' || vus[p[1]]) return false; vus[p[1]] = 1; return true; })
+    .map(function(p){ return [p[1], nomPays(p)]; })
+    .sort(function(a, b){ return a[1].localeCompare(b[1], LANG); });
+  [['France', nomPays(PAYS[0])]].concat(liste, [['Autre pays', T('Autre pays')]]).forEach(function(n){
+    var o = document.createElement('option'); o.value = n[0]; o.textContent = n[1]; pays.appendChild(o);
   });
   var paysTouche = false;
 
   function e164(){ return versE164(sel.value, tel.value); }
   function majApercu(){
     var o = sel.options[sel.selectedIndex];
-    apercu.textContent = (o ? o.getAttribute('data-pays') : '') + ' · ' + (e164() || 'ton numéro sans l’indicatif');
+    apercu.textContent = (o ? o.getAttribute('data-aff') : '') + ' · ' + (e164() || T('ton numéro sans l’indicatif'));
   }
   // Changer d'indicatif propose le pays correspondant, tant que le pays n'a pas été choisi à la main.
   sel.addEventListener('change', function(){
@@ -335,7 +340,7 @@ function enregistrerLead(lead){
       lastName:  $('#lastName').value.trim(),
       email:     mail,
       phone:     e164(),
-      niveau:    niveau(),
+      niveau:    niveau() + (LANG === 'fr' ? '' : ' · ' + LANG.toUpperCase()),   // « Je débute · AR » : le sales sait dans quelle langue appeler
       pays:      pays.value,
       // Le ref et les UTM retenus partent avec l'adresse, même si la visite actuelle n'en a plus.
       pageUrl:   (location.origin + location.pathname + (q.toString() ? '?' + q.toString() : '')).slice(0, 300),
@@ -346,7 +351,7 @@ function enregistrerLead(lead){
 
     // Bouton bloqué pendant l'envoi : pas de doublon.
     envoiEnCours = true;
-    bouton.disabled = true; bouton.setAttribute('aria-busy', 'true'); bouton.textContent = 'Envoi en cours…';
+    bouton.disabled = true; bouton.setAttribute('aria-busy', 'true'); bouton.textContent = T('Envoi en cours…');
 
     // Champ leurre rempli = robot : on simule un succès sans rien enregistrer.
     (leurre ? Promise.resolve() : enregistrerLead(lead))
@@ -362,8 +367,8 @@ function enregistrerLead(lead){
       })
       .catch(function(err){
         erreur.textContent = err && err.message === 'config'
-          ? 'Le formulaire n’est pas encore relié à la base (configuration Supabase manquante).'
-          : 'L’envoi a échoué. Réessaie dans un instant.';
+          ? T('Le formulaire n’est pas encore relié à la base (configuration Supabase manquante).')
+          : T('L’envoi a échoué. Réessaie dans un instant.');
         erreur.hidden = false;
         envoiEnCours = false;
         bouton.disabled = false; bouton.removeAttribute('aria-busy'); bouton.innerHTML = libelleBouton;

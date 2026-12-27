@@ -543,3 +543,44 @@ h2 .i,.f-titre .i{background:var(--or);padding:.0em .14em .04em;border-radius:.1
   .pas .fort{margin:18px 8px 18px;font-size:16.5px}
   .etape .num{width:50px;height:50px;font-size:21px;border-radius:14px}
 }
+
+/* ============================================================
+   LANGUES : sélecteur, puis l'arabe (lecture de droite à gauche)
+   ============================================================ */
+html.lg-attente body{visibility:hidden}
+.langues{display:inline-flex;gap:2px;margin:0 auto 14px;padding:3px;border-radius:99px;background:var(--blanc);box-shadow:inset 0 0 0 1px var(--filet)}
+.langues button{min-width:38px;height:28px;padding:0 10px;border-radius:99px;font:600 12px/1 var(--c);letter-spacing:.06em;color:var(--gris);transition:background .15s ease,color .15s ease}
+.langues button[lang=ar]{font-size:13.5px;letter-spacing:0}
+.langues button:hover{color:var(--encre)}
+.langues button.on{background:var(--encre);color:#fff}
+@media (min-width:900px){.hero .langues{position:absolute;top:-14px;inset-inline-end:0;margin:0}}
+
+html[lang=ar]{--t:'Space Grotesk','SF Arabic','Geeza Pro','Noto Kufi Arabic','Noto Sans Arabic','Segoe UI',Tahoma,system-ui,sans-serif;--c:'Inter','SF Arabic','Geeza Pro','Noto Sans Arabic','Segoe UI',Tahoma,system-ui,sans-serif}
+html[lang=ar] *{letter-spacing:0!important}
+html[lang=ar] h1{line-height:1.3;font-size:clamp(28px,8.4vw,76px)}
+html[lang=ar] h2{line-height:1.3}
+html[lang=ar] h3,html[lang=ar] .f-titre{line-height:1.35}
+html[lang=ar] h1 .pa{padding:.0em .22em .12em}
+html[lang=ar] h2 .i,html[lang=ar] .f-titre .i{padding:0 .16em .1em}
+html[lang=ar] body{line-height:1.75}
+html[dir=rtl] .pas3,html[dir=rtl] .trois,html[dir=rtl] .parties,html[dir=rtl] .etapes,html[dir=rtl] .suite,html[dir=rtl] .plus,html[dir=rtl] .flot,html[dir=rtl] .tableau{text-align:right}
+html[dir=rtl] .btn i svg,html[dir=rtl] .jauge svg,html[dir=rtl] .envoyer svg{transform:scaleX(-1)}
+html[dir=rtl] .btn{padding:0 28px 0 9px}
+html[dir=rtl] .btn.petit{padding:0 20px}
+html[dir=rtl] .jauge svg{margin-left:0;margin-right:auto}
+html[dir=rtl] .faq details p{padding:0 0 26px 58px}
+html[dir=rtl] .fermer{right:auto;left:20px}
+html[dir=rtl] .champ select{padding:0 15px 0 38px;background-position:left 13px center}
+html[dir=rtl] .tel-l select{padding:0 13px 0 30px;background-position:left 9px center}
+html[dir=rtl] #phone,html[dir=rtl] #email,html[dir=rtl] .tel-l select{direction:ltr;text-align:right}
+html[dir=rtl] .defile,html[dir=rtl] .nav-b,html[dir=rtl] .flot-b{direction:ltr}
+html[dir=rtl] .pastille{padding:5px 5px 5px 15px}
+html[dir=rtl] .sur{padding:9px 12px 9px 15px}
+html[dir=rtl] .flot.puce{padding:9px 9px 9px 16px}
+html[dir=rtl] .defile-piste span{direction:rtl}
+@media (min-width:641px){html[dir=rtl] .chiffres li+li{border-left:0;border-right:1px solid var(--filet)}}
+@media (max-width:640px){
+  html[dir=rtl] .centre,html[dir=rtl] .chiffres,html[dir=rtl] .note{text-align:right}
+  html[dir=rtl] .cta-s .btn,html[dir=rtl] .suite-btn .btn,html[dir=rtl] .piege .btn,html[dir=rtl] .offre-d .btn,html[dir=rtl] .finale .btn,html[dir=rtl] .gauche .btn,html[dir=rtl] #qui .btn{padding:0 24px 0 9px}
+  html[dir=rtl] .faq details p{padding:0 0 22px}
+}

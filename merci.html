@@ -11,7 +11,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Lance ton activité avec l’IA, même sans savoir coder">
 <meta property="og:description" content="Crée des sites et des applis pour les commerces de ta ville. La formation est offerte, tu paies uniquement le logiciel IA partenaire.">
-<meta property="og:image" content="https://lp-mohamed.vercel.app/img/partage.png">
+<meta property="og:image" content="https://www.fmm7md-aicourse.com/img/partage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,6 +20,11 @@
 <link rel="preload" href="fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="mohamed.css">
+<script>/* Langue : ?lang=fr|en|ar, sinon le dernier choix, sinon celle du téléphone. */
+(function(){var d=document.documentElement,l=null,ok={fr:1,en:1,ar:1};d.classList.add('js');
+try{var q=new URLSearchParams(location.search).get('lang');if(q&&ok[q]){l=q;localStorage.setItem('langue',l)}else{var g=localStorage.getItem('langue');if(ok[g])l=g}}catch(e){}
+if(!l){var n=(navigator.language||'fr').slice(0,2).toLowerCase();l=n==='ar'?'ar':n==='en'?'en':'fr'}
+window.LANG=l;d.lang=l;if(l==='ar')d.dir='rtl';if(l!=='fr'){d.classList.add('lg-attente');setTimeout(function(){d.classList.remove('lg-attente')},2500)}})();</script>
 </head>
 <body class="m">
 <header class="hero"><div class="w">
@@ -45,5 +50,6 @@
   document.querySelectorAll('[data-nom]').forEach(function(el){ el.textContent = CREATEUR.nom; });
   document.querySelectorAll('[data-lien]').forEach(function(a){ var u = LIENS[a.getAttribute('data-lien')]; if (u) a.href = u; });
 </script>
+<script src="langues.js"></script>
 </body>
 </html>
