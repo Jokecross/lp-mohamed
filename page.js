@@ -145,6 +145,22 @@ function enregistrerLead(lead){
   /* ---------------- Défilé : la piste est doublée pour boucler sans saut ---------------- */
   var def = $('#defile'); if (def) def.innerHTML += def.innerHTML;
 
+  /* ---------------- Le rail du programme se remplit au défilement ---------------- */
+  var parcours = $('#parcours');
+  if (parcours){
+    var plein = $('.rail-plein', parcours), jours = $$('.jour', parcours), railAttente = false;
+    var majRail = function(){
+      railAttente = false;
+      var r = parcours.getBoundingClientRect(), repereY = window.innerHeight * .6;
+      var h = Math.max(0, Math.min(r.height - 44, repereY - r.top - 22));
+      plein.style.height = h + 'px';
+      jours.forEach(function(j){ j.classList.toggle('atteint', j.getBoundingClientRect().top + 22 <= repereY); });
+    };
+    window.addEventListener('scroll', function(){ if (!railAttente){ railAttente = true; requestAnimationFrame(majRail); } }, { passive: true });
+    window.addEventListener('resize', majRail);
+    majRail();
+  }
+
   /* ---------------- Vidéo : rien n'est chargé avant le clic ---------------- */
   var vslIn = $('#vslIn'), lire = $('#vslLire');
   var aVideo = VIDEO.youtube || VIDEO.vimeo || VIDEO.fichier;

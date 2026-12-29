@@ -1025,6 +1025,30 @@ var DICO = {
 "The form is not connected yet.",
 "الاستمارة غير موصولة بعد."
 ],
+"Tu paies juste le logiciel IA": [
+"You only pay for the AI software",
+"تدفع فقط ثمن برنامج الذكاء الاصطناعي"
+],
+"C'est pour toi": [
+"It's for you",
+"هذا مناسب لك"
+],
+"Ce n'est pas pour toi si": [
+"It's not for you if",
+"هذا غير مناسب لك إذا"
+],
+"Tu cherches un truc où tu gagnes de l'argent sans rien faire.": [
+"You're looking for a way to make money without doing anything.",
+"كنت تبحث عن طريقة لربح المال دون أن تفعل شيئاً."
+],
+"Tu ne veux parler à aucun commerçant.": [
+"You don't want to talk to any business owner.",
+"كنت لا تريد التحدث مع أي صاحب محل."
+],
+"Tu attends que l'IA trouve les clients à ta place.": [
+"You expect AI to find the clients for you.",
+"كنت تنتظر أن يجد الذكاء الاصطناعي الزبائن مكانك."
+],
 "Autre pays": [
 "Other country",
 "بلد آخر"
